@@ -12,6 +12,24 @@ class PrimaryDataProvider extends \MWStake\MediaWiki\Component\DataStore\Primary
 	}
 
 	/**
+	 * Fields for a query with `GROUP BY $groupBy`. Standard SQL (e.g. PostgreSQL or MySQL with
+	 * `ONLY_FULL_GROUP_BY`) requires all other columns to be aggregated
+	 *
+	 * @param string[] $groupBy
+	 * @return string[]
+	 */
+	protected function makeGroupedFields( array $groupBy ): array {
+		$fields = [];
+		foreach ( [
+			Record::ID, Record::USER_ID, Record::USER_NAME, Record::USER_REAL_NAME, Record::PAGE_ID,
+			Record::PAGE_NAMESPACE, Record::PAGE_TITLE, Record::TIMESTAMP, Record::ACTION
+		] as $field ) {
+			$fields[$field] = in_array( $field, $groupBy, true ) ? $field : "MAX($field)";
+		}
+		return $fields;
+	}
+
+	/**
 	 * @param \stdClass $row
 	 */
 	protected function appendRowToData( \stdClass $row ) {
