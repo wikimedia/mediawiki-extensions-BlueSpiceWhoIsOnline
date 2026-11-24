@@ -120,7 +120,7 @@ class Tracer {
 			Record::PAGE_ID => $context->getTitle()->getArticleID(),
 			Record::PAGE_NAMESPACE => $context->getTitle()->getNamespace(),
 			Record::PAGE_TITLE => $context->getTitle()->getText(),
-			Record::TIMESTAMP => $ts->getTimestamp( TS_MW ),
+			Record::TIMESTAMP => $this->lb->getConnection( DB_PRIMARY )->timestamp( $ts->getTimestamp( TS_MW ) ),
 			Record::ACTION => $context->getRequest()->getVal( 'action', 'view' ),
 		] ) ] );
 

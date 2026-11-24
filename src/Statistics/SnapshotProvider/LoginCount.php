@@ -26,11 +26,14 @@ class LoginCount implements ISnapshotProvider {
 		$db = $this->loadBalancer->getConnection( DB_REPLICA );
 
 		$ts = $date->mwDate();
+		$nextDay = ( new \DateTime( $ts ) )->modify( '+1 day' )->format( 'Ymd' );
 		$res = $db->select(
 			'bs_whoisonline',
 			[ 'wo_user_name as user', 'wo_log_ts as ping' ],
 			[
-				"wo_log_ts LIKE " . $db->addQuotes( "$ts%" ),
+				// Range instead of `LIKE`, as the column is not a string on all database types
+				$db->expr( 'wo_log_ts', '>=', $db->timestamp( $ts . '000000' ) ),
+				$db->expr( 'wo_log_ts', '<', $db->timestamp( $nextDay . '000000' ) ),
 			],
 			__METHOD__,
 			[
