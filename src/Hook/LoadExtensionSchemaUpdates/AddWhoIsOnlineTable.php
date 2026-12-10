@@ -3,6 +3,7 @@
 namespace BlueSpice\WhoIsOnline\Hook\LoadExtensionSchemaUpdates;
 
 use MediaWiki\Installer\Hook\LoadExtensionSchemaUpdatesHook;
+use PopulateWhoIsOnlineActor;
 
 class AddWhoIsOnlineTable implements LoadExtensionSchemaUpdatesHook {
 
@@ -55,6 +56,13 @@ class AddWhoIsOnlineTable implements LoadExtensionSchemaUpdatesHook {
 				"$dir/maintenance/db/bs_whoisonline.patch.wo_log_ts.index.sql"
 			);
 		}
+
+		$updater->addExtensionField(
+			'bs_whoisonline',
+			'wo_actor',
+			"$dir/maintenance/db/$dbType/bs_whoisonline_actor_patch.sql"
+		);
+		$updater->addPostDatabaseUpdateMaintenance( PopulateWhoIsOnlineActor::class );
 	}
 
 }
