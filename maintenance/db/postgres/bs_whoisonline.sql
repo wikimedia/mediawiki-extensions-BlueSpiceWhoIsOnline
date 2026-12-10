@@ -5,6 +5,7 @@
 CREATE TABLE bs_whoisonline (
   wo_id BIGSERIAL NOT NULL,
   wo_user_id INT NOT NULL,
+  wo_actor BIGINT DEFAULT 0 NOT NULL,
   wo_user_name TEXT DEFAULT '' NOT NULL,
   wo_user_real_name TEXT DEFAULT '' NOT NULL,
   wo_page_id INT NOT NULL,
@@ -14,3 +15,5 @@ CREATE TABLE bs_whoisonline (
   wo_log_ts TIMESTAMPTZ NOT NULL,
   PRIMARY KEY(wo_id)
 );
+
+CREATE INDEX wo_actor ON bs_whoisonline (wo_actor);

@@ -5,6 +5,7 @@
 CREATE TABLE /*_*/bs_whoisonline (
   wo_id INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL,
   wo_user_id INTEGER UNSIGNED NOT NULL,
+  wo_actor BIGINT UNSIGNED DEFAULT 0 NOT NULL,
   wo_user_name BLOB DEFAULT '' NOT NULL,
   wo_user_real_name BLOB DEFAULT '' NOT NULL,
   wo_page_id INTEGER UNSIGNED NOT NULL,
@@ -12,3 +13,5 @@ CREATE TABLE /*_*/bs_whoisonline (
   wo_page_title BLOB NOT NULL, wo_action BLOB NOT NULL,
   wo_log_ts BLOB NOT NULL
 );
+
+CREATE INDEX wo_actor ON /*_*/bs_whoisonline (wo_actor);

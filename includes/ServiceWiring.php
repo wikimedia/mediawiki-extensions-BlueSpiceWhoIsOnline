@@ -10,7 +10,8 @@ return [
 			$services->getDBLoadBalancer(),
 			$services->getConfigFactory()->makeConfig( 'bsg' ),
 			$services->getReadOnlyMode(),
-			$services->getService( 'BSUtilityFactory' )
+			$services->getService( 'BSUtilityFactory' ),
+			$services->getActorNormalization()
 		);
 	},
 

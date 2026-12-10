@@ -9,6 +9,7 @@ use BlueSpice\WhoIsOnline\Data\Tracer\Store;
 use MediaWiki\Config\Config;
 use MediaWiki\Context\IContextSource;
 use MediaWiki\ResourceLoader\Context as ResourceLoaderContext;
+use MediaWiki\User\ActorNormalization;
 use MediaWiki\User\User;
 use MWStake\MediaWiki\Component\DataStore\FieldType;
 use MWStake\MediaWiki\Component\DataStore\Filter;
@@ -50,6 +51,11 @@ class Tracer {
 	protected $util = null;
 
 	/**
+	 * @var ActorNormalization
+	 */
+	protected $actorNormalization = null;
+
+	/**
 	 * @var string
 	 */
 	protected $hash = '';
@@ -59,13 +65,15 @@ class Tracer {
 	 * @param Config $config
 	 * @param ReadOnlyMode $readOnly
 	 * @param UtilityFactory $util
+	 * @param ActorNormalization $actorNormalization
 	 */
 	public function __construct( LoadBalancer $lb, Config $config,
-		ReadOnlyMode $readOnly, UtilityFactory $util ) {
+		ReadOnlyMode $readOnly, UtilityFactory $util, ActorNormalization $actorNormalization ) {
 		$this->lb = $lb;
 		$this->config = $config;
 		$this->readOnly = $readOnly;
 		$this->util = $util;
+		$this->actorNormalization = $actorNormalization;
 	}
 
 	/**
@@ -111,16 +119,18 @@ class Tracer {
 			return false;
 		}
 		$ts = Timestamp::getInstance();
+		$dbw = $this->lb->getConnection( DB_PRIMARY );
 
 		$recordSet = new RecordSet( [ new Record( (object)[
 			Record::USER_ID => $context->getUser()->getId(),
+			Record::ACTOR => $this->actorNormalization->acquireActorId( $context->getUser(), $dbw ),
 			Record::USER_NAME => $context->getUser()->getName(),
 			Record::USER_REAL_NAME => $this->util
 				->getUserHelper( $context->getUser() )->getDisplayName(),
 			Record::PAGE_ID => $context->getTitle()->getArticleID(),
 			Record::PAGE_NAMESPACE => $context->getTitle()->getNamespace(),
 			Record::PAGE_TITLE => $context->getTitle()->getText(),
-			Record::TIMESTAMP => $this->lb->getConnection( DB_PRIMARY )->timestamp( $ts->getTimestamp( TS_MW ) ),
+			Record::TIMESTAMP => $dbw->timestamp( $ts->getTimestamp( TS_MW ) ),
 			Record::ACTION => $context->getRequest()->getVal( 'action', 'view' ),
 		] ) ] );
 

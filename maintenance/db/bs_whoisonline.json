@@ -23,6 +23,15 @@
 				}
 			},
 			{
+				"name": "wo_actor",
+				"type": "bigint",
+				"options": {
+					"unsigned": true,
+					"notnull": true,
+					"default": 0
+				}
+			},
+			{
 				"name": "wo_user_name",
 				"type": "binary",
 				"options": {
@@ -82,7 +91,13 @@
 				}
 			}
 		],
-		"indexes": [],
+		"indexes": [
+			{
+				"name": "wo_actor",
+				"columns": [ "wo_actor" ],
+				"unique": false
+			}
+		],
 		"pk": [
 			"wo_id"
 		]
