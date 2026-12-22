@@ -17,10 +17,10 @@
 	"bs-whoisonline-collection-var-login": "ننوتل",
 	"bs-whoisonline-statistics-report-login-duration": "ننوتلو موده",
 	"bs-whoisonline-statistics-report-login-duration-axis-value": "ننوتلو موده (ثانيې)",
+	"bs-whoisonline-pref-maxidletime-help-label": "د هغه ثانيو د نه کارندتيا شمېر چې له هغې وروسته يو کارن د افلاطون په توگه په نښه کېږي",
 	"bs-whoisonline-ve-whoisonlinecountinspector-title": "څوک پرليکه دي شمېرل",
 	"bs-whoisonline-ve-whoisonlinepopupinspector-title": "څوک پرليکه دي بړبوکيزه",
 	"bs-whoisonline-statistics-report-login-number-axis-value": "د ننوتلو شمېر",
 	"bs-whoisonline-statistics-report-login-number": "ننوتنې",
-	"bs-whoisonline-tag-whoisonlinepopup-param-text-label": "تړوني ليک",
-	"bs-whoisonline-pref-maxidletime-help-label": "د هغه ثانيو د نه کارندتيا شمېر چې له هغې وروسته يو کارن د افلاطون په توگه په نښه کېږي"
+	"bs-whoisonline-tag-whoisonlinepopup-param-text-label": "تړوني ليک"
 }
