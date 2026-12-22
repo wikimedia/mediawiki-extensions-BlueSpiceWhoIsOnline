@@ -1,9 +1,35 @@
 {
 	"@metadata": {
 		"authors": [
-			"Saraiki"
+			"Saraiki",
+			"Tauqeerkhansurani"
 		]
 	},
 	"bs-whoisonline-collection-var-login": "لاگ ان",
-	"bs-whoisonline-statistics-report-login-number": "لاگ ان آں"
+	"bs-whoisonline-statistics-report-login-number": "لاگ ان آں",
+	"bs-whoisonline-desc": "ہݨ آن لائن ورتن آلیاں دی لسٹ ݙکھیندی ہے",
+	"bs-whoisonline-nousers": "کُئی لاگ ان کائنی۔",
+	"bs-whoisonline-widget-title": "کون آن لائن ہے؟",
+	"prefs-whoisonline": "کون آن لائن ہے؟",
+	"bs-whoisonline-pref-limitcount": "ݙکھائے ڳئے ورتن آلیاں دی ودھ توں ودھ ڳݨتری:",
+	"bs-whoisonline-pref-orderby": "ترتیب نال:",
+	"bs-whoisonline-pref-maxidletime-label": "آف لائن ویلا ختم (سیکنڈ)",
+	"bs-whoisonline-pref-orderby-time": "چلݨ ویلا",
+	"bs-whoisonline-pref-orderby-name": "ناں",
+	"bs-whoisonline-collection-type-userlogin": "ورتن آلا لاگ ان",
+	"bs-whoisonline-statistics-report-login-duration": "لاگ ان عرصہ",
+	"bs-whoisonline-statistics-report-login-duration-axis-value": "لاگ ان عرصہ (سیکنڈ)",
+	"bs-whoisonline-pref-maxidletime-help-label": "غیر سرگرمی دے سیکنڈاں دی ڳݨتری جنہاں دے بعد ورتن آلا آف لائن نشان تھیندے",
+	"bs-whoisonline-tag-whoisonlinecount-description": "اوہناں ورتن آلیاں دی ڳݨتری ݙکھیندی ہے جیڑھے آخری 10 منٹاں وچ لاگ ان تھئے ہِن",
+	"bs-whoisonline-ve-whoisonlinecountinspector-title": "آن لائن ڳݨتری",
+	"bs-whoisonline-tag-whoisonlinepopup-description": "اوہ سارے ورتن آلا ݙکھیندی ہے جیڑھے آخری 10 منٹاں وچ لاگ ان تھئے ہِن۔ لسٹ تݙاں نظر آندی ہے جݙاں ورتن آلا متعلقہ لنک تے ہوور کریندے",
+	"bs-whoisonline-ve-whoisonlinepopupinspector-title": "آن لائن پاپ اپ",
+	"bs-whoisonline-statistics-report-login-number-axis-value": "لاگ اناں دی ڳݨتری",
+	"bs-whoisonline-statistics-report-login-number-desc": "چُݨے عرصے وچ روزانہ لاگ ان",
+	"bs-whoisonline-droplet-count-name": "لاگ ان تھئے ورتن آلیاں دی ڳݨتری",
+	"bs-whoisonline-droplet-count-description": "ہݨ لاگ ان تھئے ورتن آلیاں دی ڳݨتری",
+	"bs-whoisonline-droplet-popup-name": "لاگ ان تھئے ورتن آلیاں دی لسٹ",
+	"bs-whoisonline-droplet-popup-description": "اوہناں سارے ورتن آلیاں دی لسٹ نال پاپ اپ جیڑھے ہݨ لاگ ان ہِن",
+	"bs-whoisonline-tag-whoisonlinepopup-param-text-label": "لنک متن",
+	"bs-whoisonline-tag-whoisonlinepopup-param-text-help": "اوں لنک کیتے ݙکھایا ڳیا متن جیڑھا ورتن آلا لسٹ کھولیندے"
 }
