@@ -15,5 +15,6 @@
 	"bs-whoisonline-collection-var-login": "Aloggen",
 	"bs-whoisonline-statistics-report-login-duration": "Dauer vum Login",
 	"bs-whoisonline-droplet-count-name": "Zuel vun den ageloggte Benotzer",
-	"bs-whoisonline-droplet-count-description": "Zuel vun den aktuell ageloggte Benotzer"
+	"bs-whoisonline-droplet-count-description": "Zuel vun den aktuell ageloggte Benotzer",
+	"bs-whoisonline-tag-whoisonlinepopup-param-text-label": "Linktext"
 }
